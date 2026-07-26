@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base Styles (Black & Teal Blue Theme) ───────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #050b10;
+    color: #f1f5f9;
+    font-family: 'Inter', 'Poppins', sans-serif;
+    cursor: none;
+    overflow-x: hidden;
+    animation: pageLoadFade 0.8s ease-out forwards;
+  }
+
+  /* Restore default cursor on touch / small screens */
+  @media (pointer: coarse), (max-width: 768px) {
+    body {
+      cursor: auto;
+    }
+  }
+
+  @keyframes pageLoadFade {
+    0% {
+      opacity: 0;
+      background-color: #000000;
+    }
+    100% {
+      opacity: 1;
+      background-color: #050b10;
+    }
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', 'Inter', sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* ─── Side Scrollbar (Teal Blue) ─── */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050b10;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #14b8a6;
+    border-radius: 9999px;
+    border: 2px solid #050b10;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #0d9488;
+  }
+
+  ::selection {
+    background: rgba(20, 184, 166, 0.3);
+    color: #ffffff;
+  }
+}
+
+/* ─── Custom Cursor (Teal Blue) ────────────────────────────── */
+#cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: #14b8a6;
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.05s;
+  box-shadow: 0 0 10px rgba(20, 184, 166, 0.8);
+}
+
+#cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 2px solid rgba(20, 184, 166, 0.6);
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.12s ease-out, width 0.2s, height 0.2s, background 0.2s;
+}
+
+#cursor-ring.hover {
+  width: 54px;
+  height: 54px;
+  background: rgba(20, 184, 166, 0.15);
+  border-color: #2dd4bf;
+}
+
+/* ─── Scroll Progress Bar (Teal Blue Gradient) ───────────── */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #0d9488, #14b8a6, #2dd4bf);
+  z-index: 9997;
+  border-radius: 0 2px 2px 0;
+  transition: width 0.1s;
+}
+
+/* ─── Hide custom cursor on touch / mobile ──────────────── */
+@media (pointer: coarse), (max-width: 768px) {
+  #cursor-dot,
+  #cursor-ring {
+    display: none !important;
+  }
+}
